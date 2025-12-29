@@ -1,0 +1,60 @@
+﻿@page "/admin/Users/addUser"
+@using SavFrontend.Shared.Admin
+@layout AdminLayout
+@using SavFrontend.Pages
+@inherits CreateUserBase
+
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+
+<EditForm Model="@User" OnValidSubmit="HandleValidSubmit">
+    <h3>Créer Utilsateur</h3>
+    <hr />
+    <ValidationSummary />
+
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">First Name</label>
+        <div class="col-sm-10">
+            <InputText id="FirstName" class="form-control" placeholder="First Name"
+                       @bind-Value="User.FirstName" />
+            <ValidationMessage For="@(() => User.FirstName)" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Last Name</label>
+        <div class="col-sm-10">
+            <InputText id="LastName" class="form-control" placeholder="Last Name"
+                       @bind-Value="User.LastName" />
+            <ValidationMessage For="@(() => User.LastName)" />
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Email</label>
+        <div class="col-sm-10">
+            <InputText id="email" class="form-control" placeholder="Email"
+                       @bind-Value="User.email" />
+            <ValidationMessage For="@(() => User.email)" />
+        </div>
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Créer</button>
+</EditForm>

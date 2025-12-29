@@ -1,0 +1,84 @@
+﻿@page "/client/reclamations"
+
+@using SavFrontend.Models
+@using SavFrontend.Services
+@inject ApiClient Api
+@inject AuthService Auth
+
+<h3>Mes réclamations</h3>
+
+<button class="btn btn-primary mb-3" @onclick="Create">
+    Nouvelle réclamation
+</button>
+
+@if (list.Count == 0)
+{
+    <p>Aucune réclamation.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var r in list)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@r.Description</span>
+                <span class="badge bg-secondary">@r.Status</span>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    List<ReclamationDto> list = new();
+    int actualClientId = 0; // Stockera l'ID métier réel
+
+    // On récupère le UserId du token
+    int UserId => Auth.UserId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (UserId > 0)
+        {
+            // 1. Récupérer le ClientId lié à ce UserId via votre API
+            try
+            {
+                actualClientId = await Api.GetAsync<int>($"https://localhost:7020/api/Client/by-user/{UserId}");
+
+                // 2. Maintenant qu'on a le bon ID, on charge les réclamations
+                if (actualClientId > 0)
+                {
+                    await LoadReclamations();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Erreur lors de la récupération du ClientId : " + ex.Message);
+            }
+        }
+    }
+
+    async Task LoadReclamations()
+    {
+        // On utilise actualClientId au lieu de UserId
+        list = await Api.GetAsync<List<ReclamationDto>>(
+            $"https://localhost:7020/api/Client/{actualClientId}/reclamations"
+        ) ?? new();
+    }
+
+    async Task Create()
+    {
+        if (actualClientId <= 0) return;
+
+        await Api.PostAsync(
+            $"https://localhost:7020/api/Client/{actualClientId}/reclamations",
+            new
+            {
+                clientId = actualClientId,
+                productId = 1,
+                description = "Problème article"
+            }
+        );
+
+        await LoadReclamations();
+    }
+}

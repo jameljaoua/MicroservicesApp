@@ -1,0 +1,76 @@
+﻿@page "/admin/Users"
+@using SavFrontend.Shared.Admin
+@inherits UserListBase
+@layout AdminLayout
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+
+
+<div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <div class="col-md-12">
+
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">Les Utilisateurs</h3>
+                    <a href="@($"/admin/Users/addUser")" class="btn btn-outline-access btn-sm">Add </a>
+
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-sm table-hover text-center align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width:20%">email</th>
+                                <th style="width:15%">FirstName</th>
+                                <th style="width:15%">LastName</th>
+                                <th style="width:20%">Role</th>
+                                <thv style ="width:30%">Actions</thv>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           @foreach (var user in Users)
+                            {
+                            <tr class="align-middle">
+                                    <td>@user.email</td>
+                                    <td>@user.FirstName</td>
+                                    <td>@user.LastName</td>
+                                    <td>@user.roles</td>
+                                    <td class="text-nowrap">
+                                        <div class="btn-group">
+
+                                            <a href="@($"/admin/Users/userDetails/{@user.id}")" class="btn btn-sm btn-outline-access">View </a>
+                                            <a href="@($"/admin/Users/editUser/{@user.id}")" class="btn btn-sm btn-outline-warning">Edit </a>
+                                            <a href="@($"/admin/Users/DeleteUser/{@user.id}")" class="btn btn-sm btn-outline-danger">Delete </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            } 
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+        </div>
+    </div>
+</div>

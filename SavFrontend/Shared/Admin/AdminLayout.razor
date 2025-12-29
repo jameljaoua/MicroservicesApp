@@ -1,0 +1,48 @@
+﻿@inject IJSRuntime JSRuntime
+@implements IAsyncDisposable
+@inherits LayoutComponentBase
+<div class="admin app-wrapper layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+            <AdminTopbar />
+            <AdminSidebar />
+ 
+            <!--end::App Content Header-->
+            <main class="app-main">
+
+                @Body             
+            </main>
+            <AdminFooter />
+
+        </div>
+
+@code {
+    private IJSObjectReference? module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                // Chargement du module JS
+                module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./admin/js/adminlte-interop.js");
+
+                // Initialisation d'AdminLTE
+                await module.InvokeVoidAsync("initializeAdminLTE");
+            }
+            catch (JSException ex)
+            {
+                // Cela permet à l'application de continuer même si le JS échoue
+                Console.WriteLine($"Erreur d'initialisation JS : {ex.Message}");
+            }
+    }
+    }
+
+    async ValueTask IAsyncDisposable.DisposeAsync()
+    {
+        if (module is not null)
+        {
+            await module.DisposeAsync();
+        }
+    }
+}

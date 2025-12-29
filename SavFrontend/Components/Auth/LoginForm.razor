@@ -1,0 +1,33 @@
+﻿@using SavFrontend.Models
+@using SavFrontend.Services
+@inject ApiClient Api
+@inject AuthService Auth
+@inject NavigationManager Nav
+
+<div class="form-container sign-in-container">
+	<form @onsubmit="Login">
+		<h1>Connexion</h1>
+		<input @bind="model.Email" placeholder="Email" />
+		<input type="password" @bind="model.Password" placeholder="Mot de passe" />
+		<button type="submit">Se connecter</button>
+	</form>
+</div>
+
+@code {
+	LoginRequest model = new();
+
+	async Task Login()
+	{
+		var res = await Api.PostAsync(
+			"https://localhost:7222/api/Auth/login",
+			model
+		);
+
+		var data = await res.Content.ReadFromJsonAsync<LoginResponse>();
+
+		Auth.Login(data.accessToken, data.user.roles.First());
+		Api.SetToken(data.accessToken);
+
+		Nav.NavigateTo(Auth.Role == "Client" ? "/client/reclamations" : "/admin/dashboard");
+	}
+}

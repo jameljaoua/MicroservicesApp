@@ -1,0 +1,36 @@
+﻿@using SavFrontend.Models
+@using SavFrontend.Services
+@inject ApiClient Api
+@inject NavigationManager Nav
+
+<div class="form-container sign-up-container">
+	<form @onsubmit="Register">
+		<h1>Créer un compte</h1>
+		<input @bind="model.FirstName" placeholder="Prénom" />
+		<input @bind="model.LastName" placeholder="Nom" />
+		<input @bind="model.Email" placeholder="Email" />
+		<input type="password" @bind="model.Password" placeholder="Mot de passe" />
+		<button type="submit">S'inscrire</button>
+	</form>
+</div>
+
+@code {
+	RegisterDto model = new();
+
+	async Task Register()
+	{
+		await Api.PostAsync(
+			"https://localhost:7222/api/Auth/register",
+			new
+			{
+				model.Email,
+				model.Password,
+				model.FirstName,
+				model.LastName,
+				Role = "Client"
+			}
+		);
+		Nav.NavigateTo("/");
+
+	}
+}

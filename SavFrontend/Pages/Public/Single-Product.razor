@@ -1,0 +1,79 @@
+﻿@page "/single-product/{id}"
+
+@using SavFrontend.Pages.Public
+@using SavFrontend.Shared.Public
+@layout PublicLayout
+@inherits Single_ProductBase
+<section class="page-title padding-large mt-5">
+    <div class="container" data-aos="fade-up">
+        <div class="row">
+            <div class="d-flex flex-wrap flex-column justify-content-between align-items-center">
+                <h1 class="display-5 fw-bold">Single-Product</h1>
+                <nav class="breadcrumb">
+                    <a class="breadcrumb-item" href="#">Home</a>
+                    <a class="breadcrumb-item" href="#">Pages</a>
+                    <span class="breadcrumb-item active" aria-current="page">Single-Product</span>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="product-detail" class="single-product">
+    <div class="container" data-aos="fade-up">
+        <div class="row g-5">
+            <div class="col-md-7">
+                <div class="row flex-column-reverse flex-lg-row">
+ 
+                    <div class="col-md-12 col-lg-10">
+                        <!-- product-large-slider -->
+                        <div class="swiper product-large-slider">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="image-zoom" data-scale="2.5" data-image="images/product-large-1.jpg">
+                                        <img src="@Product.PhotoPath" alt="thumb-image" class="img-fluid" width="300" height="350">
+
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                        <!-- / product-large-slider -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="product-info">
+                    <div class="element-header">
+                        <h3 itemprop="name" class="fw-bold">@Product.Name</h3>
+                        <div class="rating-container d-flex align-items-center">
+                            <svg width="32" height="32">
+                                <use xlink:href="#star-solid"></use>
+                            </svg>
+                            <svg width="32" height="32">
+                                <use xlink:href="#star-solid"></use>
+                            </svg>
+                            <svg width="32" height="32">
+                                <use xlink:href="#star-solid"></use>
+                            </svg>
+                            <svg width="32" height="32">
+                                <use xlink:href="#star-outline"></use>
+                            </svg>
+                            <svg width="32" height="32">
+                                <use xlink:href="#star-outline"></use>
+                            </svg>
+                            <span class="rating-count">(3.5)</span>
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <span class="fs-2">@Product.Price</span>
+                        <del>@Product.Price</del>
+                    </div>
+                    
+                 
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,72 @@
+﻿@page "/admin/Reclamations"
+@using SavFrontend.Pages.Admin.Reclamation
+@using SavFrontend.Shared.Admin
+@inherits ReclamationListBase
+@layout AdminLayout
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+
+
+<div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">Les Reclamations</h3>
+                    <a href="/admin/Reclamations/addReclamation" class="btn btn-outline-access btn-sm">
+                        Add
+                    </a>
+                </div>
+
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-sm table-hover text-center align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width:20%">Description</th>
+                                <th style="width:15%">Status</th>
+                                <th style="width:15%">DateCreated</th>
+                                <th style="width:20%">Priority</th>
+                                <th style="width:20%">Liens d'attachements</th>
+                                <th style="width:20%">Client</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var reclamation in Reclamations)
+                            {
+                                <tr>
+                                    <td>@reclamation.Description</td>
+                                    <td>@reclamation.Status</td>
+                                    <td>@reclamation.DateCreated</td>
+                                    <td>@reclamation.Priority</td>
+                                    <td>@reclamation.AttachedFilesUrl</td>
+                                    <td>@reclamation.Client</td>
+                                   
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

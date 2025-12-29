@@ -1,0 +1,35 @@
+[
+  {
+    "Name": "Nouveau profil",
+    "Projects": [
+      {
+        "Path": "ProductsAPI\\ProductsAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "OrdersAPI\\OrdersAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ApiGateway\\ApiGateway.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ClientsAPI\\ClientsAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "InterventionsAPI\\InterventionsAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "AuthAPI\\AuthAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SavFrontend\\SavFrontend.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

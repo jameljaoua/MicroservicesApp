@@ -1,0 +1,84 @@
+﻿@page "/admin/Reclamations/addReclamation"
+@using SavFrontend.Shared.Admin
+@layout AdminLayout
+@using SavFrontend.Pages
+@inherits CreateReclamationBase
+
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+
+<EditForm Model="@Reclamation" OnValidSubmit="HandleValidSubmit">
+    <h3>Créer Reclamation</h3>
+    <hr />
+    <ValidationSummary />
+
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Description</label>
+        <div class="col-sm-10">
+            <InputText id="Description" class="form-control" placeholder="Description"
+                       @bind-Value="Reclamation.Description" />
+            <ValidationMessage For="@(() => Reclamation.Description)" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+         <label class="col-md-4 col-form-label">Status</label>
+                      <!--begin::Col-->
+                      <div class="col-md-8">
+                        <select  class="form-select"
+                                 @bind="Reclamation.Status">
+                          <option value="Ouvert">Ouvert</option>
+                          <option value="En Attente">En Attente</option>
+                          <option value="Fait">Fait</option>
+                        </select>
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Date de Création</label>
+        <div class="col-sm-10">
+            <InputDate id="DateCreated" class="form-control" placeholder="DateCreated"
+                         @bind-Value="Reclamation.DateCreated" />
+            <ValidationMessage For="@(() => Reclamation.DateCreated)" />
+        </div>
+    </div>
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Priorité</label>
+        <div class="col-sm-10">
+            <InputText id="Priority" class="form-control" placeholder="Priority"
+                       @bind-Value="Reclamation.Priority" />
+            <ValidationMessage For="@(() => Reclamation.Priority)" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Client</label>
+        <div class="col-sm-10">
+            <InputSelect class="form-control"
+                         @bind-Value="Client">
+                @foreach (var cl in Client)
+                {
+                    <option value="@cl.ClientId">@cl.FullName</option>
+                }
+            </InputSelect>
+        </div>
+    </div>
+        <button class="btn btn-primary" type="submit">Créer</button>
+</EditForm>

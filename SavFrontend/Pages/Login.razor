@@ -1,0 +1,33 @@
+﻿@page "/login"
+@using SavFrontend.Models
+@using SavFrontend.Services
+@inject ApiClient Api
+@inject AuthService Auth
+@inject NavigationManager Nav
+
+
+<h3>Connexion</h3>
+
+
+<input @bind="email" placeholder="Email" />
+<input type="password" @bind="password" placeholder="Mot de passe" />
+<button @onclick="DoLogin">Se connecter</button>
+
+
+@code {
+    string email = "";
+    string password = "";
+
+
+    async Task DoLogin()
+    {
+        var res = await Api.PostAsync("https://localhost:7222/api/Auth/login", new { email, password });
+        var data = await res.Content.ReadFromJsonAsync<LoginResponse>();
+
+        Auth.Login(data.accessToken, data.user.roles.First());
+        Api.SetToken((string)data.accessToken);
+
+
+        Nav.NavigateTo(Auth.Role == "Client" ? "/client" : "/sav");
+    }
+}

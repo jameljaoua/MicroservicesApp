@@ -1,0 +1,37 @@
+﻿@inject IJSRuntime JS
+<div class="auth">
+<div class="auth-wrapper">
+
+<div class="container" id="container">
+	<LoginForm />
+	<RegisterForm />
+
+	<div class="overlay-container">
+		<div class="overlay">
+			<div class="overlay-panel overlay-left">
+				<h1>Bon retour !</h1>
+				<p>Connectez-vous</p>
+				<button class="ghost" @onclick="ShowLogin">Connexion</button>
+			</div>
+			<div class="overlay-panel overlay-right">
+				<h1>Bienvenue !</h1>
+				<p>Créer un compte</p>
+				<button class="ghost" @onclick="ShowRegister">Inscription</button>
+			</div>
+		</div>
+	</div>
+	</div>
+	</div>
+</div>
+
+@code {
+	async Task ShowRegister()
+	{
+		await JS.InvokeVoidAsync("authUI.showRegister");
+	}
+
+	async Task ShowLogin()
+	{
+		await JS.InvokeVoidAsync("authUI.showLogin");
+	}
+}
